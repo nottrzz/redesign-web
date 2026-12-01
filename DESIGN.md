@@ -21,4 +21,6 @@ Use Space Grotesk for headings because its angular geometry relates to the LD ma
 
 Use direct, editorial layouts with clear hierarchy and varied section compositions. Repeated cards are appropriate for comparable team members, but should stay quiet so names and roles lead. Motion is limited to brief hover and focus feedback. Avoid ambient animation, generic gradients, and decorative status dots.
 
+The floating project assistant uses the existing navy and red palette so it is easy to find without competing with the WhatsApp action. Its panel stays still and offers a user-controlled WhatsApp handoff.
+
 Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.

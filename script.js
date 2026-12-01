@@ -149,6 +149,41 @@ if (floatingActions && "IntersectionObserver" in window) {
   quietZones.forEach((zone) => actionObserver.observe(zone));
 }
 
+const chatToggle = document.querySelector("#lead-chat-toggle");
+const chatPanel = document.querySelector("#lead-chat-panel");
+const chatClose = document.querySelector("#lead-chat-close");
+
+if (
+  chatToggle instanceof HTMLButtonElement &&
+  chatPanel instanceof HTMLElement &&
+  chatClose instanceof HTMLButtonElement
+) {
+  const closeChat = () => {
+    chatPanel.hidden = true;
+    chatToggle.setAttribute("aria-expanded", "false");
+    chatToggle.focus();
+  };
+
+  chatToggle.addEventListener("click", () => {
+    if (!chatPanel.hidden) {
+      closeChat();
+      return;
+    }
+
+    chatPanel.hidden = false;
+    chatToggle.setAttribute("aria-expanded", "true");
+    chatClose.focus();
+  });
+
+  chatClose.addEventListener("click", closeChat);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !chatPanel.hidden) {
+      closeChat();
+    }
+  });
+}
+
 document.querySelectorAll(".language-switch").forEach((link) => {
   link.addEventListener("click", () => {
     const language = link.getAttribute("hreflang");
